@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderWorld – Explore Beyond Boundaries</title>
+
+    <!-- Internal CSS3 Styling -->
+    <style>
+        /* Basic Reset and Global Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFFFFF; /* White */
+            color: #0F2942; /* Dark Navy Blue */
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #0F2942;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #4A6572;
+            margin-bottom: 35px;
+            font-size: 1rem;
+        }
+
+        /* Reusable Flexbox Layout for Cards */
+        .flex-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+        }
+
+        /* 1. Navigation Bar */
+        .navbar {
+            background-color: #0F2942; /* Dark Navy Blue */
+            color: #FFFFFF;
+            padding: 14px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #FFFFFF;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            color: #7DD3FC; /* Light Sky Blue */
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.96rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FF7A00; /* Small Orange Accent */
+        }
+
+        /* 2. Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 41, 66, 0.65), rgba(15, 41, 66, 0.65)),
+                        url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 82vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #FFFFFF;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #FFFFFF;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #E0F2FE; /* Soft Sky White */
+            margin-bottom: 26px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #FF7A00; /* Orange Accent */
+            color: #FFFFFF;
+            padding: 12px 28px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #E66D00;
+            transform: translateY(-2px);
+        }
+
+        /* 3. Featured Destinations Section */
+        .destinations-section {
+            padding: 65px 0;
+            background-color: #FFFFFF;
+        }
+
+        .dest-card {
+            background-color: #FFFFFF;
+            width: 31%;
+            min-width: 280px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #DCEEFB;
+            box-shadow: 0 4px 12px rgba(15, 41, 66, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dest-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(15, 41, 66, 0.16);
+        }
+
+        .dest-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-body h3 {
+            font-size: 1.3rem;
+            color: #0F2942;
+            margin-bottom: 8px;
+        }
+
+        .card-body p {
+            font-size: 0.93rem;
+            color: #4A6572;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .explore-link {
+            text-decoration: none;
+            color: #FF7A00;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .explore-link:hover {
+            color: #0F2942;
+        }
+
+        /* 4. Popular Travel Packages Section */
+        .packages-section {
+            padding: 65px 0;
+            background-color: #EBF7FF; /* Light Sky Blue */
+        }
+
+        .package-card {
+            background-color: #FFFFFF;
+            width: 31%;
+            min-width: 280px;
+            padding: 25px;
+            border-radius: 14px;
+            border-top: 4px solid #0F2942;
+            box-shadow: 0 4px 12px rgba(15, 41, 66, 0.08);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pkg-badge {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: #E0F2FE;
+            color: #0F2942;
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .package-card h3 {
+            font-size: 1.35rem;
+            color: #0F2942;
+            margin-bottom: 8px;
+        }
+
+        .pkg-dest {
+            font-size: 0.92rem;
+            color: #0284C7;
+            margin-bottom: 10px;
+        }
+
+        .package-card p {
+            font-size: 0.93rem;
+            color: #4A6572;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .pkg-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #E2E8F0;
+            padding-top: 14px;
+        }
+
+        .sample-price {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #0F2942;
+        }
+
+        .sample-price small {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: normal;
+            color: #64748B;
+        }
+
+        .btn-secondary {
+            background-color: #0F2942;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #FF7A00;
+        }
+
+        /* 5. Travel Experiences Section */
+        .experiences-section {
+            padding: 65px 0;
+            background-color: #FFFFFF;
+        }
+
+        .exp-card {
+            background-color: #F4FAFF;
+            border: 1px solid #BAE6FD;
+            border-radius: 12px;
+            padding: 25px 20px;
+            width: 22%;
+            min-width: 220px;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .exp-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .exp-icon {
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+        }
+
+        .exp-card h3 {
+            color: #0F2942;
+            margin-bottom: 8px;
+        }
+
+        .exp-card p {
+            font-size: 0.9rem;
+            color: #4A6572;
+        }
+
+        /* 6. About WanderWorld Section */
+        .about-section {
+            padding: 65px 0;
+            background-color: #EBF7FF; /* Light Sky Blue */
+        }
+
+        .about-flex {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            color: #0F2942;
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: #334155;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(15, 41, 66, 0.15);
+        }
+
+        /* 7. Why Choose Us Section */
+        .why-section {
+            padding: 65px 0;
+            background-color: #FFFFFF;
+        }
+
+        .why-box {
+            background-color: #FFFFFF;
+            border: 1px solid #DCEEFB;
+            border-radius: 12px;
+            padding: 25px 18px;
+            width: 22%;
+            min-width: 220px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(15, 41, 66, 0.06);
+        }
+
+        .why-icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .why-box h3 {
+            color: #0F2942;
+            margin-bottom: 8px;
+        }
+
+        .why-box p {
+            font-size: 0.9rem;
+            color: #4A6572;
+        }
+
+        /* 8. Travel Enquiry Section */
+        .enquiry-section {
+            padding: 65px 0;
+            background-color: #EBF7FF; /* Light Sky Blue */
+        }
+
+        .enquiry-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            padding: 32px;
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(15, 41, 66, 0.1);
+        }
+
+        .enquiry-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.92rem;
+            color: #0F2942;
+        }
+
+        .enquiry-form input,
+        .enquiry-form select,
+        .enquiry-form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 16px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .enquiry-form input:focus,
+        .enquiry-form select:focus,
+        .enquiry-form textarea:focus {
+            outline: none;
+            border-color: #FF7A00;
+        }
+
+        /* 9. Footer */
+        .footer {
+            background-color: #0F2942; /* Dark Navy Blue */
+            color: #FFFFFF;
+            padding-top: 45px;
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding-bottom: 35px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .footer-col h3 {
+            color: #7DD3FC;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .footer-col h4 {
+            color: #FF7A00;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .footer-col p {
+            font-size: 0.9rem;
+            color: #E2E8F0;
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 7px;
+        }
+
+        .footer-col ul li a {
+            color: #E2E8F0;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: #FF7A00;
+        }
+
+        .footer-bottom {
+            background-color: #091B2C;
+            text-align: center;
+            padding: 16px 20px;
+            font-size: 0.85rem;
+            color: #94A3B8;
+        }
+
+        /* Simple Responsive Media Query */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+
+            .dest-card,
+            .package-card,
+            .exp-card,
+            .why-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Navigation Bar -->
+    <header class="navbar">
+        <div class="logo-box">
+            <a href="#home" class="logo">WanderWorld</a>
+            <span class="logo-sub">Explore Beyond Boundaries</span>
+        </div>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#explore">Explore</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>The World Is Waiting for You</h1>
+                <p>Discover breathtaking mountains, peaceful beaches, and timeless cultural wonders. Plan your next journey with WanderWorld.</p>
+                <a href="#explore" class="btn-primary">Explore Now</a>
+            </div>
+        </section>
+
+        <!-- 3. Featured Destinations Section -->
+        <section id="explore" class="destinations-section">
+            <div class="container">
+                <h2 class="section-title">Featured Destinations</h2>
+                <p class="section-subtitle">Handpicked travel spots across India and around the world</p>
+
+                <div class="flex-grid">
+                    <!-- Destination 1: Kashmir -->
+                    <div class="dest-card">
+                        <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=700&q=80" alt="Scenic valleys of Kashmir">
+                        <div class="card-body">
+                            <h3>Kashmir</h3>
+                            <p>Known as Paradise on Earth, famous for snow-capped peaks, Dal Lake shikara rides, and lush meadows.</p>
+                            <a href="#contact" class="explore-link">Explore &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Destination 2: Ladakh -->
+                    <div class="dest-card">
+                        <img src="https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=700&q=80" alt="High mountain passes in Ladakh">
+                        <div class="card-body">
+                            <h3>Ladakh</h3>
+                            <p>A land of high mountain passes, crystal-clear Pangong Lake, ancient monasteries, and thrilling road trips.</p>
+                            <a href="#contact" class="explore-link">Explore &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Destination 3: Ooty -->
+                    <div class="dest-card">
+                        <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=700&q=80" alt="Green tea gardens of Ooty">
+                        <div class="card-body">
+                            <h3>Ooty</h3>
+                            <p>The Queen of Hill Stations, offering misty Nilgiri hills, sprawling tea estates, and cool pleasant weather.</p>
+                            <a href="#contact" class="explore-link">Explore &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Destination 4: Goa -->
+                    <div class="dest-card">
+                        <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=700&q=80" alt="Sunny coastline of Goa">
+                        <div class="card-body">
+                            <h3>Goa</h3>
+                            <p>Golden sandy beaches, relaxing palm-lined shores, vibrant coastal culture, and unforgettable sunsets.</p>
+                            <a href="#contact" class="explore-link">Explore &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Destination 5: Paris -->
+                    <div class="dest-card">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=700&q=80" alt="Eiffel Tower in Paris">
+                        <div class="card-body">
+                            <h3>Paris</h3>
+                            <p>The City of Light, celebrated for iconic landmarks, world-class art museums, and charming street cafes.</p>
+                            <a href="#contact" class="explore-link">Explore &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Destination 6: Bali -->
+                    <div class="dest-card">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=700&q=80" alt="Tropical temples and rice terraces in Bali">
+                        <div class="card-body">
+                            <h3>Bali</h3>
+                            <p>A tropical island paradise featuring emerald rice terraces, peaceful beaches, and rich cultural temples.</p>
+                            <a href="#contact" class="explore-link">Explore &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Popular Travel Packages Section -->
+        <section id="packages" class="packages-section">
+            <div class="container">
+                <h2 class="section-title">Popular Travel Packages</h2>
+                <p class="section-subtitle">Simple travel ideas with sample durations and illustrative pricing</p>
+
+                <div class="flex-grid">
+                    <!-- Package 1 -->
+                    <div class="package-card">
+                        <span class="pkg-badge">5 Days / 4 Nights</span>
+                        <h3>Mountain Adventure</h3>
+                        <p class="pkg-dest"><strong>Destination:</strong> Kashmir &amp; Ladakh</p>
+                        <p>Experience scenic valley drives, mountain viewpoints, lakeside stays, and guided local sightseeing.</p>
+                        <div class="pkg-footer">
+                            <span class="sample-price">₹18,500 <small>(Sample Price)</small></span>
+                            <a href="#contact" class="btn-secondary">Enquire</a>
+                        </div>
+                    </div>
+
+                    <!-- Package 2 -->
+                    <div class="package-card">
+                        <span class="pkg-badge">4 Days / 3 Nights</span>
+                        <h3>Beach Holiday</h3>
+                        <p class="pkg-dest"><strong>Destination:</strong> Goa &amp; Bali</p>
+                        <p>Unwind by turquoise waters with peaceful coastal resorts, sunset cruises, and island exploration.</p>
+                        <div class="pkg-footer">
+                            <span class="sample-price">₹14,000 <small>(Sample Price)</small></span>
+                            <a href="#contact" class="btn-secondary">Enquire</a>
+                        </div>
+                    </div>
+
+                    <!-- Package 3 -->
+                    <div class="package-card">
+                        <span class="pkg-badge">6 Days / 5 Nights</span>
+                        <h3>Heritage Tour</h3>
+                        <p class="pkg-dest"><strong>Destination:</strong> Ooty &amp; Paris</p>
+                        <p>Discover historic architecture, botanical gardens, museums, and local cultural traditions.</p>
+                        <div class="pkg-footer">
+                            <span class="sample-price">₹22,000 <small>(Sample Price)</small></span>
+                            <a href="#contact" class="btn-secondary">Enquire</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Travel Experiences Section -->
+        <section class="experiences-section">
+            <div class="container">
+                <h2 class="section-title">Travel Experiences</h2>
+                <p class="section-subtitle">Choose a travel style that matches your spirit</p>
+
+                <div class="flex-grid">
+                    <div class="exp-card">
+                        <div class="exp-icon">🏔️</div>
+                        <h3>Adventure</h3>
+                        <p>High-altitude treks, mountain biking, and scenic road journeys.</p>
+                    </div>
+
+                    <div class="exp-card">
+                        <div class="exp-icon">🌿</div>
+                        <h3>Nature</h3>
+                        <p>Lush tea valleys, serene lakes, waterfalls, and botanical trails.</p>
+                    </div>
+
+                    <div class="exp-card">
+                        <div class="exp-icon">🏛️</div>
+                        <h3>Culture</h3>
+                        <p>Historic monuments, local cuisines, museums, and heritage walks.</p>
+                    </div>
+
+                    <div class="exp-card">
+                        <div class="exp-icon">🏖️</div>
+                        <h3>Relaxation</h3>
+                        <p>Calm coastal retreats, sunset views, and stress-free holiday escapes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. About WanderWorld Section -->
+        <section id="about" class="about-section">
+            <div class="container about-flex">
+                <div class="about-text">
+                    <h2>About WanderWorld</h2>
+                    <p><strong>WanderWorld – Explore Beyond Boundaries</strong> is designed to inspire travellers and students to discover wonderful destinations across the globe. Our goal is to present clear destination highlights, simple travel package ideas, and helpful trip inspiration in one clean, easy-to-browse website.</p>
+                    <p>Whether you dream of exploring snow-covered Himalayan valleys, relaxing on sunny beaches, or experiencing rich cultural cities, WanderWorld helps turn travel curiosity into memorable plans.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80" alt="Traveller looking at scenic mountain landscape">
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Why Choose Us Section -->
+        <section class="why-section">
+            <div class="container">
+                <h2 class="section-title">Why Choose Us</h2>
+                <p class="section-subtitle">Simple reasons why travellers love exploring with WanderWorld</p>
+
+                <div class="flex-grid">
+                    <div class="why-box">
+                        <div class="why-icon">🌍</div>
+                        <h3>Beautiful Destinations</h3>
+                        <p>Carefully selected domestic and international spots with scenic beauty.</p>
+                    </div>
+
+                    <div class="why-box">
+                        <div class="why-icon">💰</div>
+                        <h3>Budget-Friendly Ideas</h3>
+                        <p>Clear sample packages planned to suit students and family budgets.</p>
+                    </div>
+
+                    <div class="why-box">
+                        <div class="why-icon">✨</div>
+                        <h3>Memorable Experiences</h3>
+                        <p>Balanced itineraries blending adventure, nature, culture, and relaxation.</p>
+                    </div>
+
+                    <div class="why-box">
+                        <div class="why-icon">🧭</div>
+                        <h3>Easy Exploration</h3>
+                        <p>Clean, straightforward layout that makes discovering places effortless.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Travel Enquiry Section -->
+        <section id="contact" class="enquiry-section">
+            <div class="container">
+                <h2 class="section-title">Travel Enquiry</h2>
+                <p class="section-subtitle">Interested in a destination? Fill out this sample enquiry form</p>
+
+                <div class="enquiry-box">
+                    <form class="enquiry-form">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+                        <label for="destination">Select Destination</label>
+                        <select id="destination" name="destination" required>
+                            <option value="">-- Choose a Destination --</option>
+                            <option value="Kashmir">Kashmir</option>
+                            <option value="Ladakh">Ladakh</option>
+                            <option value="Ooty">Ooty</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Paris">Paris</option>
+                            <option value="Bali">Bali</option>
+                        </select>
+
+                        <label for="travel-date">Preferred Travel Date</label>
+                        <input type="date" id="travel-date" name="travel-date" required>
+
+                        <label for="message">Message / Trip Preferences</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Tell us about your travel plans..." required></textarea>
+
+                        <button type="submit" class="btn-primary">Send Enquiry</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. Footer -->
+    <footer class="footer">
+        <div class="container footer-flex">
+            <div class="footer-col">
+                <h3>WanderWorld</h3>
+                <p>Explore Beyond Boundaries — Inspiring simple, memorable journeys around the world.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#explore">Explore</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Information</h4>
+                <p>Address: 24 Horizon Plaza, Travel Street, India (Sample)</p>
+                <p>Email: hello@wanderworld-sample.com</p>
+                <p>Phone: +91 98765 43210 (Sample)</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 WanderWorld – Explore Beyond Boundaries. All Rights Reserved. | B.Tech 1st-Year Mini Project</p>
+        </div>
+    </footer>
+
+</body>
+</html>
